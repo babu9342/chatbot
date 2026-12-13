@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { FileText, Image as ImageIcon, Sparkles, Trash2, Upload, X } from 'lucide-react';
 import { fileService } from '../../services/fileService';
 import { useChat } from '../../context/ChatContext';
-import { formatFileSize, getProviderLabel } from '../../utils/formatters';
+import { formatFileSize } from '../../utils/formatters';
 import MarkdownRenderer from '../Chat/MarkdownRenderer';
 
 export default function FileAnalyzerModal({ onClose }) {
@@ -200,11 +200,6 @@ export default function FileAnalyzerModal({ onClose }) {
                 background: 'var(--bg-secondary)',
               }}
             >
-              <div style={{ marginBottom: 8 }}>
-                <span className="model-badge">
-                  {getProviderLabel(analysis.provider)} • {analysis.model}
-                </span>
-              </div>
               <MarkdownRenderer content={analysis.analysis} />
             </div>
           )}

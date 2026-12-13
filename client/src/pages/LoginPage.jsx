@@ -36,7 +36,7 @@ export default function LoginPage() {
         <div style={{ textAlign: 'center' }}>
           <h1 style={{ margin: 0, fontSize: 20 }}>Welcome back</h1>
           <p style={{ margin: '6px 0 0', fontSize: 13.5, color: 'var(--text-secondary)' }}>
-            Sign in to continue with ChatGPT, Gemini, and DeepSeek
+            Sign in to continue to NexaAI
           </p>
         </div>
 

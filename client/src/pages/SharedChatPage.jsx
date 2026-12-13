@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { chatService } from '../services/chatService';
 import MarkdownRenderer from '../components/Chat/MarkdownRenderer';
-import { formatTimestamp, getProviderLabel } from '../utils/formatters';
+import { formatTimestamp } from '../utils/formatters';
 
 export default function SharedChatPage() {
   const { shareToken } = useParams();
@@ -64,11 +64,6 @@ export default function SharedChatPage() {
           <div key={msg._id || idx} className={`message-row ${msg.role}`}>
             <div className="message-meta">
               <strong>{msg.role === 'user' ? 'User' : 'NexaAI'}</strong>
-              {msg.role === 'assistant' && msg.model && (
-                <span className="model-badge">
-                  {getProviderLabel(msg.provider)} • {msg.model}
-                </span>
-              )}
               <span>{formatTimestamp(msg.timestamp)}</span>
             </div>
             <div className={`message-bubble ${msg.role}`}>

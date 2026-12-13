@@ -3,7 +3,6 @@ import { Copy, Check, PenTool, Sparkles, X } from 'lucide-react';
 import { aiService } from '../../services/aiService';
 import { useChat } from '../../context/ChatContext';
 import MarkdownRenderer from '../Chat/MarkdownRenderer';
-import { getProviderLabel } from '../../utils/formatters';
 
 const WRITING_ACTIONS = [
   { id: 'email', label: 'Generate an Email' },
@@ -152,20 +151,12 @@ export default function WritingAssistantModal({ onClose }) {
                 background: 'var(--bg-secondary)',
               }}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-                <span className="model-badge">
-                  {getProviderLabel(result.provider)} • {result.model}
-                </span>
+              <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', marginBottom: 8 }}>
                 <button type="button" className="btn" onClick={handleCopy} style={{ padding: '4px 10px', fontSize: 12 }}>
                   {copied ? <Check size={13} /> : <Copy size={13} />}
                   <span>{copied ? 'Copied' : 'Copy Output'}</span>
                 </button>
               </div>
-              {result.fallbackInfo?.used && (
-                <div style={{ fontSize: 12, color: 'var(--warning)', marginBottom: 8 }}>
-                  Fallback activated: {getProviderLabel(result.fallbackInfo.originalProvider)} failed ({result.fallbackInfo.reason}). Used {getProviderLabel(result.fallbackInfo.fallbackProvider)}.
-                </div>
-              )}
               <MarkdownRenderer content={result.content} />
             </div>
           )}

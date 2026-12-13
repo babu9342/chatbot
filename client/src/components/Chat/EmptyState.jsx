@@ -25,11 +25,11 @@ export default function EmptyState({
             marginBottom: 12,
           }}
         >
-          <Sparkles size={14} /> Multi-Model Intelligence (ChatGPT • Gemini • DeepSeek)
+          <Sparkles size={14} /> NexaAI Intelligent Assistant
         </div>
         <h1>How can NexaAI help you today?</h1>
         <p>
-          Ask a question, upload documents or images, search the live web, or switch AI models at any time.
+          Ask a question, upload documents or images, search the live web, or use specialized AI tools at any time.
         </p>
       </div>
 

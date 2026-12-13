@@ -9,7 +9,6 @@ import {
 } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import { useChat } from '../../context/ChatContext';
-import ModelSelector from '../Chat/ModelSelector';
 import { chatService } from '../../services/chatService';
 
 export default function TopBar({
@@ -61,8 +60,6 @@ export default function TopBar({
             <Menu size={18} />
           </span>
         </button>
-
-        <ModelSelector />
 
         <select
           className="select-control hide-mobile"

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AlertCircle, AlertTriangle, X } from 'lucide-react';
+import { AlertCircle, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useChat } from '../context/ChatContext';
 import { useSpeech } from '../hooks/useSpeech';
@@ -26,8 +26,6 @@ export default function ChatPage() {
     webSearchEnabled,
     setWebSearchEnabled,
     isStreaming,
-    fallbackNotice,
-    setFallbackNotice,
     errorBanner,
     setErrorBanner,
     startNewChat,
@@ -145,23 +143,6 @@ export default function ChatPage() {
           onOpenShare={() => setActiveModal('share')}
           onError={(msg) => setErrorBanner(msg)}
         />
-
-        {fallbackNotice && (
-          <div className="notification-banner warning" role="status">
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <AlertTriangle size={16} color="var(--warning)" />
-              <span>{fallbackNotice}</span>
-            </div>
-            <button
-              type="button"
-              className="mini-icon-btn"
-              onClick={() => setFallbackNotice(null)}
-              aria-label="Dismiss fallback notification"
-            >
-              <X size={15} />
-            </button>
-          </div>
-        )}
 
         {errorBanner && (
           <div className="notification-banner error" role="alert">

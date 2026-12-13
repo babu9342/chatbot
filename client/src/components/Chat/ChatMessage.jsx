@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import {
-  AlertTriangle,
   Check,
   Copy,
   Edit3,
@@ -9,14 +8,13 @@ import {
   Image as ImageIcon,
   Play,
   RefreshCw,
-  Square,
   ThumbsDown,
   ThumbsUp,
   Volume2,
   VolumeX,
 } from 'lucide-react';
 import MarkdownRenderer from './MarkdownRenderer';
-import { formatFileSize, formatTimestamp, getProviderLabel } from '../../utils/formatters';
+import { formatFileSize, formatTimestamp } from '../../utils/formatters';
 
 export default function ChatMessage({
   message,
@@ -60,18 +58,6 @@ export default function ChatMessage({
     <div className={`message-row ${isUser ? 'user' : 'assistant'}`}>
       <div className="message-meta">
         <strong>{isUser ? 'You' : 'NexaAI'}</strong>
-        {!isUser && (message.model || message.provider) && (
-          <span className="model-badge">
-            {getProviderLabel(message.provider)}
-            {message.model ? ` • ${message.model}` : ''}
-          </span>
-        )}
-        {!isUser && message.fallbackInfo?.used && (
-          <span className="fallback-badge" title={message.fallbackInfo.reason}>
-            <AlertTriangle size={11} />
-            Fallback from {getProviderLabel(message.fallbackInfo.originalProvider)}
-          </span>
-        )}
         <span>{formatTimestamp(message.timestamp)}</span>
       </div>
 

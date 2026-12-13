@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Activity, X } from 'lucide-react';
 import { aiService } from '../../services/aiService';
-import { getProviderLabel } from '../../utils/formatters';
 
 export default function MonitoringModal({ onClose }) {
   const [data, setData] = useState(null);
@@ -54,50 +53,34 @@ export default function MonitoringModal({ onClose }) {
               </div>
 
               <div>
-                <strong style={{ fontSize: 13 }}>Recent Provider Requests & Fallbacks</strong>
+                <strong style={{ fontSize: 13 }}>Recent Requests</strong>
                 <div style={{ overflowX: 'auto', marginTop: 8 }}>
                   <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12.5 }}>
                     <thead>
                       <tr style={{ textAlign: 'left', borderBottom: '1px solid var(--border-color)' }}>
-                        <th style={{ padding: 6 }}>Provider</th>
-                        <th style={{ padding: 6 }}>Model</th>
+                        <th style={{ padding: 6 }}>Endpoint</th>
                         <th style={{ padding: 6 }}>Status</th>
                         <th style={{ padding: 6 }}>Tokens</th>
                         <th style={{ padding: 6 }}>Latency</th>
-                        <th style={{ padding: 6 }}>Details</th>
                       </tr>
                     </thead>
                     <tbody>
-                      {(data.recentLogs || []).map((log) => (
-                        <tr key={log._id} style={{ borderBottom: '1px solid var(--border-color)' }}>
-                          <td style={{ padding: 6 }}>{getProviderLabel(log.provider)}</td>
-                          <td style={{ padding: 6 }}>{log.model || '-'}</td>
-                          <td style={{ padding: 6 }}>
-                            <span
-                              style={{
-                                color:
-                                  log.status === 'success'
-                                    ? 'var(--success)'
-                                    : log.status === 'fallback'
-                                    ? 'var(--warning)'
-                                    : 'var(--danger)',
-                                fontWeight: 600,
-                              }}
-                            >
-                              {log.status}
-                            </span>
-                          </td>
-                          <td style={{ padding: 6 }}>{log.totalTokens || 0}</td>
-                          <td style={{ padding: 6 }}>{log.latencyMs ? `${log.latencyMs} ms` : '-'}</td>
-                          <td style={{ padding: 6, color: 'var(--text-muted)', maxWidth: 220, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                            {log.errorMessage || (log.fallbackFrom ? `Fallback from ${getProviderLabel(log.fallbackFrom)}` : log.endpoint)}
-                          </td>
-                        </tr>
-                      ))}
-                      {(data.recentLogs || []).length === 0 && (
+                      {(data.recentLogs || [])
+                        .filter((log) => log.status !== 'error')
+                        .map((log) => (
+                          <tr key={log._id} style={{ borderBottom: '1px solid var(--border-color)' }}>
+                            <td style={{ padding: 6 }}>{log.endpoint || '-'}</td>
+                            <td style={{ padding: 6 }}>
+                              <span style={{ color: 'var(--success)', fontWeight: 600 }}>success</span>
+                            </td>
+                            <td style={{ padding: 6 }}>{log.totalTokens || 0}</td>
+                            <td style={{ padding: 6 }}>{log.latencyMs ? `${log.latencyMs} ms` : '-'}</td>
+                          </tr>
+                        ))}
+                      {(data.recentLogs || []).filter((log) => log.status !== 'error').length === 0 && (
                         <tr>
-                          <td colSpan={6} style={{ padding: 12, textAlign: 'center', color: 'var(--text-muted)' }}>
-                            No API requests logged yet.
+                          <td colSpan={4} style={{ padding: 12, textAlign: 'center', color: 'var(--text-muted)' }}>
+                            No usage logged yet.
                           </td>
                         </tr>
                       )}

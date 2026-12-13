@@ -9,17 +9,14 @@ import { chatService } from '../../services/chatService';
 export default function SettingsModal({ onClose }) {
   const { user, updateUserProfile, logout } = useAuth();
   const { theme, setSpecificTheme } = useTheme();
-  const { providers, loadConversations, loadModels, startNewChat } = useChat();
+  const { loadConversations, startNewChat } = useChat();
 
   const [name, setName] = useState(user?.name || '');
   const [email, setEmail] = useState(user?.email || '');
-  const [defaultProvider, setDefaultProvider] = useState(user?.settings?.defaultProvider || 'openai');
-  const [defaultModel, setDefaultModel] = useState(user?.settings?.defaultModel || 'gpt-4o-mini');
   const [language, setLanguage] = useState(user?.settings?.language || 'English');
   const [responseLength, setResponseLength] = useState(user?.settings?.responseLength || 'balanced');
   const [customInstructions, setCustomInstructions] = useState(user?.settings?.customInstructions || '');
   const [soundEnabled, setSoundEnabled] = useState(user?.settings?.soundEnabled ?? true);
-  const [disabledProviders, setDisabledProviders] = useState(user?.settings?.disabledProviders || []);
   const [selectedTheme, setSelectedTheme] = useState(theme);
 
   const [currentPassword, setCurrentPassword] = useState('');
@@ -28,12 +25,6 @@ export default function SettingsModal({ onClose }) {
   const [statusMsg, setStatusMsg] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   const [saving, setSaving] = useState(false);
-
-  const toggleProvider = (providerId) => {
-    setDisabledProviders((prev) =>
-      prev.includes(providerId) ? prev.filter((p) => p !== providerId) : [...prev, providerId]
-    );
-  };
 
   const handleSaveSettings = async (e) => {
     e.preventDefault();
@@ -45,18 +36,14 @@ export default function SettingsModal({ onClose }) {
         name,
         email,
         settings: {
-          defaultProvider,
-          defaultModel,
           theme: selectedTheme,
           language,
           responseLength,
           customInstructions,
           soundEnabled,
-          disabledProviders,
         },
       });
       setSpecificTheme(selectedTheme);
-      await loadModels();
       setStatusMsg('Profile and preferences saved.');
     } catch (err) {
       setErrorMsg(err.response?.data?.message || 'Failed to save settings.');
@@ -139,26 +126,6 @@ export default function SettingsModal({ onClose }) {
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 10 }}>
               <div className="form-group">
-                <label>Default AI Provider & Model</label>
-                <select
-                  className="select-control"
-                  value={`${defaultProvider}::${defaultModel}`}
-                  onChange={(e) => {
-                    const [p, m] = e.target.value.split('::');
-                    setDefaultProvider(p);
-                    setDefaultModel(m);
-                  }}
-                >
-                  {providers.map((p) =>
-                    p.models.map((m) => (
-                      <option key={`${p.id}::${m.id}`} value={`${p.id}::${m.id}`}>
-                        {p.shortName} • {m.name}
-                      </option>
-                    ))
-                  )}
-                </select>
-              </div>
-              <div className="form-group">
                 <label>Theme</label>
                 <select className="select-control" value={selectedTheme} onChange={(e) => setSelectedTheme(e.target.value)}>
                   <option value="light">Light (Default)</option>
@@ -199,22 +166,6 @@ export default function SettingsModal({ onClose }) {
                 />
                 Enable Text-to-Speech Voice Playback
               </label>
-            </div>
-
-            <div className="form-group">
-              <label>Manage AI Provider Availability (for this account)</label>
-              <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-                {['openai', 'gemini', 'deepseek'].map((pid) => (
-                  <label key={pid} style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, cursor: 'pointer' }}>
-                    <input
-                      type="checkbox"
-                      checked={!disabledProviders.includes(pid)}
-                      onChange={() => toggleProvider(pid)}
-                    />
-                    {pid === 'openai' ? 'OpenAI (ChatGPT)' : pid === 'gemini' ? 'Google Gemini' : 'DeepSeek'}
-                  </label>
-                ))}
-              </div>
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'flex-end' }}>

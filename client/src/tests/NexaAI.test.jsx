@@ -39,7 +39,7 @@ describe('NexaAI Frontend Component & Security Tests', () => {
     expect(safeLink).toHaveAttribute('href', 'https://example.com');
   });
 
-  test('ChatMessage displays model badge, fallback badge, web search sources, and follow-up suggestions', () => {
+  test('ChatMessage hides provider/fallback badges and renders web search sources and follow-up suggestions', () => {
     const msg = {
       _id: 'm1',
       role: 'assistant',
@@ -80,8 +80,10 @@ describe('NexaAI Frontend Component & Security Tests', () => {
       />
     );
 
-    expect(screen.getByText(/Gemini • gemini-3\.5-flash-lite/)).toBeInTheDocument();
-    expect(screen.getByText(/Fallback from ChatGPT/)).toBeInTheDocument();
+    expect(screen.getByText('NexaAI')).toBeInTheDocument();
+    expect(screen.queryByText(/Gemini/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/ChatGPT/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Fallback from/i)).not.toBeInTheDocument();
     expect(screen.getByText(/Web Search Sources/)).toBeInTheDocument();
     expect(screen.getByText(/MDN Web Docs/)).toBeInTheDocument();
 

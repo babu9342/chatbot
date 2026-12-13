@@ -3,7 +3,6 @@ import { Code2, Play, X } from 'lucide-react';
 import { aiService } from '../../services/aiService';
 import { useChat } from '../../context/ChatContext';
 import MarkdownRenderer from '../Chat/MarkdownRenderer';
-import { getProviderLabel } from '../../utils/formatters';
 
 const LANGUAGES = ['JavaScript', 'Python', 'Java', 'C', 'C++', 'SQL'];
 const MODES = [
@@ -115,16 +114,6 @@ export default function CodingAssistantModal({ onClose }) {
                 background: 'var(--bg-secondary)',
               }}
             >
-              <div style={{ marginBottom: 8 }}>
-                <span className="model-badge">
-                  {getProviderLabel(result.provider)} • {result.model}
-                </span>
-              </div>
-              {result.fallbackInfo?.used && (
-                <div style={{ fontSize: 12, color: 'var(--warning)', marginBottom: 8 }}>
-                  Fallback activated: Switched from {getProviderLabel(result.fallbackInfo.originalProvider)} to {getProviderLabel(result.fallbackInfo.fallbackProvider)}.
-                </div>
-              )}
               <MarkdownRenderer content={result.content} />
             </div>
           )}

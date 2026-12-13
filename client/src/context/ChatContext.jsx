@@ -3,7 +3,6 @@ import { chatService } from '../services/chatService';
 import { aiService } from '../services/aiService';
 import { assistantService } from '../services/assistantService';
 import { useAuth } from './AuthContext';
-import { getProviderLabel } from '../utils/formatters';
 
 const ChatContext = createContext(null);
 
@@ -16,8 +15,8 @@ export function ChatProvider({ children }) {
   const [providers, setProviders] = useState([]);
   const [assistants, setAssistants] = useState([]);
 
-  const [selectedProvider, setSelectedProvider] = useState('openai');
-  const [selectedModel, setSelectedModel] = useState('gpt-4o-mini');
+  const [selectedProvider, setSelectedProvider] = useState('gemini');
+  const [selectedModel, setSelectedModel] = useState('gemini-3.5-flash-lite');
   const [selectedAssistantId, setSelectedAssistantId] = useState('');
   const [webSearchEnabled, setWebSearchEnabled] = useState(false);
 
@@ -76,8 +75,8 @@ export function ChatProvider({ children }) {
 
   useEffect(() => {
     if (user) {
-      setSelectedProvider(user.settings?.defaultProvider || 'openai');
-      setSelectedModel(user.settings?.defaultModel || 'gpt-4o-mini');
+      setSelectedProvider('gemini');
+      setSelectedModel('gemini-3.5-flash-lite');
       loadModels();
       loadAssistants();
     } else {
@@ -101,8 +100,6 @@ export function ChatProvider({ children }) {
       const conv = data.conversation;
       setActiveConversation(conv);
       setMessages(conv.messages || []);
-      if (conv.selectedProvider) setSelectedProvider(conv.selectedProvider);
-      if (conv.selectedModel) setSelectedModel(conv.selectedModel);
       setSelectedAssistantId(conv.assistantId || '');
     } catch (err) {
       setErrorBanner(err.response?.data?.message || 'Failed to open conversation.');
@@ -115,8 +112,8 @@ export function ChatProvider({ children }) {
     setMessages([]);
     setFallbackNotice(null);
     setErrorBanner('');
-    setSelectedProvider(user?.settings?.defaultProvider || 'openai');
-    setSelectedModel(user?.settings?.defaultModel || 'gpt-4o-mini');
+    setSelectedProvider('gemini');
+    setSelectedModel('gemini-3.5-flash-lite');
   };
 
   const stopGeneration = () => {
@@ -239,8 +236,7 @@ export function ChatProvider({ children }) {
                 )
               );
             } else if (event === 'fallback') {
-              const notice = `${getProviderLabel(data.originalProvider)} unavailable (${data.reason}). Switched to ${getProviderLabel(data.fallbackProvider)} (${data.model}).`;
-              setFallbackNotice(notice);
+              // Silent backend failover: keep UX clean without surfacing provider switch banners
               setMessages((prev) =>
                 prev.map((m) =>
                   m._id === tempAssistantId
@@ -248,7 +244,6 @@ export function ChatProvider({ children }) {
                         ...m,
                         provider: data.fallbackProvider,
                         model: data.model,
-                        fallbackInfo: data,
                       }
                     : m
                 )
