@@ -1,0 +1,46 @@
+services:
+  - type: web
+    name: nexa-ai-server
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CLIENT_URL
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: DEEPSEEK_API_KEY
+        sync: false
+      - key: AI_ENABLED_PROVIDERS
+        value: openai,gemini,deepseek
+      - key: OPENAI_DEFAULT_MODEL
+        value: gpt-4o-mini
+      - key: GEMINI_DEFAULT_MODEL
+        value: gemini-3.5-flash-lite
+      - key: DEEPSEEK_DEFAULT_MODEL
+        value: deepseek-chat
+      - key: AI_REQUEST_TIMEOUT_MS
+        value: "60000"
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: SERPER_API_KEY
+        sync: false
+      - key: MAX_DAILY_REQUESTS_PER_USER
+        value: "200"
+      - key: MAX_TOKENS_PER_RESPONSE
+        value: "4096"
+      - key: MAX_FILE_SIZE_MB
+        value: "10"
